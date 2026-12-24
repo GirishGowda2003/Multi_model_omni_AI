@@ -1,0 +1,135 @@
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/* Elevated dual-theme design tokens: Obsidian-Indigo Dark & Alabaster-Slate Light */
+:root, :root[data-theme='light'] {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --raised: #eef1f8;
+  --line: #e2e6f0;
+  --ink: #0f172a;
+  --muted: #5b6478;
+  --accent: #4f46e5;
+  --accent-2: #7c3aed;
+  --accent-ink: #ffffff;
+  --accent-soft: #eef2ff;
+  --ok: #059669;
+  --ok-soft: #ecfdf5;
+  --bad: #e11d48;
+  --bad-soft: #fff1f2;
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  --shadow-pop: 0 12px 40px -12px rgba(15, 23, 42, 0.22);
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #080b12;
+  --surface: #101521;
+  --raised: #171e2f;
+  --line: #232c42;
+  --ink: #edf1ff;
+  --muted: #93a0b8;
+  --accent: #818cf8;
+  --accent-2: #a78bfa;
+  --accent-ink: #080b16;
+  --accent-soft: #1b2240;
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.12);
+  --bad: #fb7185;
+  --bad-soft: rgba(251, 113, 133, 0.12);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.12);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px -16px rgba(0, 0, 0, 0.55);
+  --shadow-pop: 0 18px 48px -14px rgba(0, 0, 0, 0.65);
+  color-scheme: dark;
+}
+@theme {
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+}
+html, body, #root { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.card-elev {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+.pop-elev {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-pop);
+}
+.brand-gradient {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+.hero-mesh {
+  background:
+    radial-gradient(640px circle at 8% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+    radial-gradient(480px circle at 92% 100%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 60%),
+    var(--surface);
+}
+.tabular { font-variant-numeric: tabular-nums; }
+
+.prose-omni {
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-links: var(--accent);
+  --tw-prose-code: var(--ink);
+  --tw-prose-quotes: var(--muted);
+  --tw-prose-bullets: var(--muted);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-hr: var(--line);
+  --tw-prose-th-borders: var(--line);
+  --tw-prose-td-borders: var(--line);
+  --tw-prose-pre-bg: var(--raised);
+  --tw-prose-pre-code: var(--ink);
+}
+.prose-omni code::before, .prose-omni code::after { content: none; }
+.prose-omni :not(pre) > code {
+  background: var(--raised);
+  border: 1px solid var(--line);
+  padding: .1rem .38rem;
+  border-radius: .35rem;
+  font-size: .86em;
+}
+.prose-omni pre { border: 1px solid var(--line); border-radius: .75rem; }
+
+/* Sleek scrollbars */
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 28%, transparent); border-radius: 999px; }
+*::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--muted) 48%, transparent); }
+
+@keyframes pulse-dot { 0%, 100% { opacity: .35; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.08); } }
+.dot-pulse { animation: pulse-dot 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .dot-pulse { animation: none; }
+  * { scroll-behavior: auto !important; transition: none !important; }
+}

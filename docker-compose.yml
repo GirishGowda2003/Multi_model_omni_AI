@@ -1,0 +1,45 @@
+# docker compose up --build        (then open http://localhost:8080)
+# Copy .env.example -> .env and set POSTGRES_PASSWORD, OMNI_API_KEYS and OMNI_GROQ_API_KEY first.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: omni
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: omni
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U omni -d omni"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped            # not published to the host: only the backend can reach it
+
+  backend:
+    build:
+      context: ./backend
+      args: { INSTALL_ML: "${INSTALL_ML:-false}" }
+    environment:
+      OMNI_ENVIRONMENT: production
+      OMNI_LLM_PROVIDER: ${OMNI_LLM_PROVIDER:-groq}
+      OMNI_GROQ_API_KEY: ${OMNI_GROQ_API_KEY:-}
+      OMNI_API_KEYS: ${OMNI_API_KEYS:?set OMNI_API_KEYS in .env}
+      OMNI_DATABASE_URL: postgresql+psycopg://omni:${POSTGRES_PASSWORD}@postgres:5432/omni
+      OMNI_UPLOAD_DIR: /app/data/uploads
+      OMNI_CHROMA_DIR: /app/data/chroma
+      OMNI_EMBEDDING_PROVIDER: ${OMNI_EMBEDDING_PROVIDER:-auto}
+      OMNI_CORS_ORIGINS: http://localhost:8080
+    volumes: [appdata:/app/data]
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [backend]
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  appdata:
